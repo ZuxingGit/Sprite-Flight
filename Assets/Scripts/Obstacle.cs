@@ -25,10 +25,4 @@ public class Obstacle : MonoBehaviour
         float randomTorque = Random.Range(-maxSpinSpeed, maxSpinSpeed);
         rb.AddTorque(randomTorque);
     }
-
-    // Update is called once per frame
-    void Update()
-    {
-
-    }
 }
