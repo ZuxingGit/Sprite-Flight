@@ -1,10 +1,16 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UIElements;
 
 public class PlayerController : MonoBehaviour
 {
     private static readonly string OBSTACLE = "Obstacle";
+    private float elapsedTime = 0f;
+    private float score = 0f;
+    private Label scoreText;
 
+    public UIDocument uiDocument;
+    public float scoreMultiplier = 10f;
     public GameObject boosterFlame;
     public float thrustForce = 1f;
     public float maxSpeed = 5f;
@@ -14,10 +20,33 @@ public class PlayerController : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        scoreText = uiDocument.rootVisualElement.Q<Label>("ScoreLabel");
     }
 
     // Update is called once per frame
     void Update()
+    {
+        UpdateScore();
+
+        MovePlayer();
+    }
+
+    void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.tag == OBSTACLE)
+        {
+            Destroy(gameObject);
+        }
+    }
+
+    void UpdateScore()
+    {
+        elapsedTime += Time.deltaTime;
+        score = Mathf.FloorToInt(elapsedTime * scoreMultiplier);
+        scoreText.text = "Score: " + score;
+    }
+
+    void MovePlayer()
     {
         if (Mouse.current.leftButton.isPressed)
         {
@@ -44,14 +73,6 @@ public class PlayerController : MonoBehaviour
         else if (Mouse.current.leftButton.wasReleasedThisFrame)
         {
             boosterFlame.SetActive(false);
-        }
-    }
-
-    void OnCollisionEnter2D(Collision2D collision)
-    {
-        if (collision.gameObject.tag == OBSTACLE)
-        {
-            Destroy(gameObject);
         }
     }
 }
