@@ -41,10 +41,6 @@ public class PlayerController : MonoBehaviour
 
     void OnCollisionEnter2D(Collision2D collision)
     {
-        Vector2 contactPoint = collision.GetContact(0).point;
-        GameObject bounceEffect = Instantiate(ImpactEffect, contactPoint, Quaternion.identity);
-        Destroy(bounceEffect, 1f);
-
         if (collision.gameObject.tag == OBSTACLE)
         {
             Instantiate(explosionEffect, transform.position, transform.rotation);

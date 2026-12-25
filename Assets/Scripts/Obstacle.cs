@@ -7,6 +7,7 @@ public class Obstacle : MonoBehaviour
     public float minSpeed = 50f;
     public float maxSpeed = 150f;
     public float maxSpinSpeed = 10f;
+    public GameObject ImpactEffect;
 
     Rigidbody2D rb;
 
@@ -24,5 +25,12 @@ public class Obstacle : MonoBehaviour
 
         float randomTorque = Random.Range(-maxSpinSpeed, maxSpinSpeed);
         rb.AddTorque(randomTorque);
+    }
+
+    void OnCollisionEnter2D(Collision2D collision)
+    {
+        Vector2 contactPoint = collision.GetContact(0).point;
+        GameObject bounceEffect = Instantiate(ImpactEffect, contactPoint, Quaternion.identity);
+        Destroy(bounceEffect, 1f);
     }
 }

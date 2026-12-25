@@ -192,3 +192,4 @@ MonoBehaviour:
   minSpeed: 50
   maxSpeed: 250
   maxSpinSpeed: 10
+  ImpactEffect: {fileID: 239812488018983781, guid: b8c9897f6918f2246b5aecea2e1914da, type: 3}
